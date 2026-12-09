@@ -1,0 +1,235 @@
+[
+  {
+    "action": "stage-catchment-register",
+    "data": {
+      "edition": "intake-one",
+      "source": "Poplar 1967 bound register extracts",
+      "entries": [
+        {
+          "id": "poplar-street-bounds",
+          "revision": 1,
+          "scope": "poplar-neighborhood",
+          "street": "Basin Street",
+          "kind": "bounds",
+          "first": 2,
+          "last": 15,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "Poplar municipality boundary book 8"
+        },
+        {
+          "id": "basin-primary",
+          "revision": 1,
+          "scope": "poplar-neighborhood",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 2,
+          "last": 12,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "Admissions book p. 31",
+          "school": "north-primary"
+        },
+        {
+          "id": "invalid-number",
+          "revision": 1,
+          "scope": "poplar-neighborhood",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 2,
+          "last": 1,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "Admissions book p. 31",
+          "school": "north-primary"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "source-rejections",
+    "data": {
+      "edition": "intake-one"
+    },
+    "expect": {
+      "rejected": 1
+    }
+  },
+  {
+    "action": "publish-catchment-register",
+    "data": {
+      "edition": "intake-one",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "applied": 2
+    }
+  },
+  {
+    "action": "find-historical-catchment",
+    "data": {
+      "scope": "poplar-neighborhood",
+      "street": "BASIN STREET",
+      "day": "1968-02-01",
+      "number": 14
+    },
+    "expect": {
+      "outcome": "declared_address_unassigned",
+      "scope": "poplar-neighborhood",
+      "generation": 1
+    }
+  },
+  {
+    "action": "check-catchment-parity-coverage",
+    "data": {
+      "scope": "poplar-neighborhood"
+    },
+    "expect": {
+      "status": "degraded",
+      "violations": 1,
+      "generation": 1
+    }
+  },
+  {
+    "action": "record-school-address-lookup",
+    "data": {
+      "trace": "desk-reference",
+      "query": {
+        "scope": "poplar-neighborhood",
+        "street": "BASIN STREET",
+        "day": "1968-02-01",
+        "number": 14
+      }
+    },
+    "expect": {
+      "outcome": "declared_address_unassigned"
+    }
+  },
+  {
+    "action": "open-repair-case",
+    "data": {
+      "case": "source-correction",
+      "owner": "records-editor",
+      "report": 1,
+      "note": "Review the reported evidence window against the source document"
+    },
+    "expect": {
+      "created": true
+    }
+  },
+  {
+    "action": "resolve-repair-case",
+    "data": {
+      "case": "source-correction",
+      "report": 1,
+      "resolution": "Awaiting update"
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-catchment-register",
+    "data": {
+      "edition": "intake-two",
+      "source": "Poplar 1967 bound register extracts correction",
+      "entries": [
+        {
+          "id": "basin-primary",
+          "revision": 2,
+          "scope": "poplar-neighborhood",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 2,
+          "last": 14,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "Admissions book p. 31",
+          "school": "north-primary"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "publish-catchment-register",
+    "data": {
+      "edition": "intake-two",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "applied": 1
+    }
+  },
+  {
+    "action": "check-catchment-parity-coverage",
+    "data": {
+      "scope": "poplar-neighborhood"
+    },
+    "expect": {
+      "status": "clear",
+      "violations": 0,
+      "generation": 2
+    }
+  },
+  {
+    "action": "find-historical-catchment",
+    "data": {
+      "scope": "poplar-neighborhood",
+      "street": "BASIN STREET",
+      "day": "1968-02-01",
+      "number": 14
+    },
+    "expect": {
+      "outcome": "catchment_located",
+      "scope": "poplar-neighborhood",
+      "generation": 2
+    }
+  },
+  {
+    "action": "replay-reading-trace",
+    "data": {
+      "trace": "desk-reference"
+    },
+    "expect": {
+      "changed": true,
+      "outcome": "catchment_located"
+    }
+  },
+  {
+    "action": "resolve-repair-case",
+    "data": {
+      "case": "source-correction",
+      "report": 2,
+      "resolution": "Corrected source projected and checked"
+    },
+    "expect": {
+      "status": "resolved",
+      "report": 2
+    }
+  },
+  {
+    "action": "review-reading-trace",
+    "data": {
+      "trace": "desk-reference",
+      "expected_generation": 2,
+      "examiner": "records-editor",
+      "note": "The corrected evidence matches the source office",
+      "report": 2
+    },
+    "expect": {
+      "review_sequence": 1
+    }
+  }
+]

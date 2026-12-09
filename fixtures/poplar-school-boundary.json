@@ -1,0 +1,47 @@
+{
+  "edition": "intake-one",
+  "source": "Poplar 1967 bound register extracts",
+  "entries": [
+    {
+      "id": "poplar-street-bounds",
+      "revision": 1,
+      "scope": "poplar-neighborhood",
+      "street": "Basin Street",
+      "kind": "bounds",
+      "first": 2,
+      "last": 15,
+      "parity": "even",
+      "from": "1967-09-01",
+      "until": "1968-09-01",
+      "register": "Poplar municipality boundary book 8"
+    },
+    {
+      "id": "basin-primary",
+      "revision": 1,
+      "scope": "poplar-neighborhood",
+      "street": "Basin Street",
+      "kind": "assignment",
+      "first": 2,
+      "last": 12,
+      "parity": "even",
+      "from": "1967-09-01",
+      "until": "1968-09-01",
+      "register": "Admissions book p. 31",
+      "school": "north-primary"
+    },
+    {
+      "id": "invalid-number",
+      "revision": 1,
+      "scope": "poplar-neighborhood",
+      "street": "Basin Street",
+      "kind": "assignment",
+      "first": 2,
+      "last": 1,
+      "parity": "even",
+      "from": "1967-09-01",
+      "until": "1968-09-01",
+      "register": "Admissions book p. 31",
+      "school": "north-primary"
+    }
+  ]
+}
