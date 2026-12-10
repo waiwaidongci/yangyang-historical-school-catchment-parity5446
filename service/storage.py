@@ -35,10 +35,14 @@ class Storage:
 
     @contextmanager
     def connection(self):
-        db = sqlite3.connect(self.path, timeout=5, isolation_level=None)
+        db = sqlite3.connect(self.path, timeout=8, isolation_level=None)
         db.row_factory = sqlite3.Row
         try:
             db.execute("PRAGMA foreign_keys=ON")
+            # Short write convoys (concurrent intake + renewal) wait instead of
+            # failing immediately; NORMAL keeps WAL commit latency low.
+            db.execute("PRAGMA busy_timeout=8000")
+            db.execute("PRAGMA synchronous=NORMAL")
             yield db
         finally:
             db.close()

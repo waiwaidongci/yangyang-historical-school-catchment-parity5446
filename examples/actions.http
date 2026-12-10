@@ -192,3 +192,68 @@ Content-Type: application/json
 {
   "scope": "poplar-neighborhood"
 }
+
+###
+
+# 12. Per-register lease renewal (按册续租): budgeted exact selection.
+# The full 12-candidate end-to-end payload lives in fixtures/register-renewal.json.
+POST {{base}}/v1/actions/renew-register-leases
+Content-Type: application/json
+
+{
+  "order_no": "RR-EXAMPLE-001",
+  "school_year": "1967-1968",
+  "budget": 4,
+  "candidates": [
+    {"register": "book-a", "label": "杨树界册一", "rent": 1},
+    {"register": "book-b", "label": "招生册二", "rent": 2},
+    {"register": "book-c", "label": "招生册三", "rent": 3}
+  ],
+  "doorplates": [
+    {"key": "p-ab", "street": "Basin Street", "number": 6, "parity": "even",
+     "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-a", "book-b"],
+     "schools": ["north-primary"], "sources": ["line-a", "line-b"]},
+    {"key": "p-bc", "street": "Basin Street", "number": 8, "parity": "even",
+     "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-b", "book-c"]},
+    {"key": "p-ac", "street": "Basin Street", "number": 10, "parity": "even",
+     "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-a", "book-c"]}
+  ]
+}
+
+###
+
+# 13. Read back the renewed registers and preserved doorplates by receipt number.
+POST {{base}}/v1/actions/read-renewal-receipt
+Content-Type: application/json
+
+{
+  "receipt": "RR-EXAMPLE-001"
+}
+
+###
+
+# 14. A late supplement citing a non-renewed candidate register is quarantined
+#     (accepted 0 / rejected 1, reason register_not_renewed).
+POST {{base}}/v1/actions/stage-catchment-register
+Content-Type: application/json
+
+{
+  "edition": "late-supplement-example",
+  "source": "late records after renewal",
+  "entries": [
+    {
+      "id": "late-book-c-row",
+      "revision": 1,
+      "scope": "poplar-neighborhood",
+      "street": "Basin Street",
+      "kind": "assignment",
+      "first": 2,
+      "last": 12,
+      "parity": "even",
+      "from": "1967-09-01",
+      "until": "1968-09-01",
+      "register": "招生册三",
+      "school": "north-primary"
+    }
+  ]
+}

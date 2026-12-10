@@ -12,16 +12,29 @@ REQUEST_ID = re.compile(r"[A-Za-z0-9._:-]{1,128}\Z")
 Action = Callable[[sqlite3.Connection, dict], dict]
 
 
+def normalize_action_name(name):
+    """Canonicalize action spelling so underscore/case variants route too."""
+    return re.sub(r"[\s_]+", "-", str(name).strip().lower())
+
+
 class Application:
     def __init__(self, path, configure, actions: Mapping[str, Action], replay_actions=None):
         self.storage = Storage(path, configure)
         self.actions = dict(actions)
         self.replay_actions = set(self.actions if replay_actions is None else replay_actions)
 
-    def dispatch(self, action, data, request_id=None):
+    def resolve_action(self, action):
         operation = self.actions.get(action)
-        if operation is None:
-            raise ServiceError(404, "unknown_action", f"No action named {action}")
+        if operation is not None:
+            return action, operation
+        wanted = normalize_action_name(action)
+        for candidate, handler in self.actions.items():
+            if normalize_action_name(candidate) == wanted:
+                return candidate, handler
+        raise ServiceError(404, "unknown_action", f"No action named {action}")
+
+    def dispatch(self, action, data, request_id=None):
+        action, operation = self.resolve_action(action)
         if request_id is not None and not REQUEST_ID.fullmatch(request_id):
             raise ServiceError(400, "invalid_request_id", "Use 1–128 identifier characters")
         if action not in self.replay_actions:

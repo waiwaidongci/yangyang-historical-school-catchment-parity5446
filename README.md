@@ -48,6 +48,7 @@ service/             业务服务包
     semantics.py       Reconstruct address catchments from date windows and parity-aware coverage lines.
     verify.py          Compute coverage checks from the durable read model and compare successive reports.
     workflow.py        Expose publication, integrity checking, and contextual reading-room actions.
+    renewal.py         Per-register lease renewal: budgeted exact selection, receipt readback and intake gate.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入
 docs/                API、运维与业务操作步骤
@@ -63,4 +64,7 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [按册续租](docs/REGISTER_RENEWAL.md)（12 册候选预算优化、凭单号回读、未续册补录退回与 200ms 并发约定）
 - [备份与恢复](docs/OPERATIONS.md)
+
+续租端到端场景：`python3 -m service --db state/renew-demo.sqlite3 demo --scenario fixtures/register-renewal.json`。

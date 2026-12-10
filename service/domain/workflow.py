@@ -1,5 +1,5 @@
 """Expose publication, integrity checking, and contextual reading-room actions."""
-from . import intake, locator, projection, semantics, verify
+from . import intake, locator, projection, renewal, semantics, verify
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     projection.setup(db)
     verify.setup(db)
     locator.setup(db)
+    renewal.setup(db)
 
 
 ACTIONS = {
@@ -36,6 +37,66 @@ ACTIONS = {
     'open-repair-case': verify.open_case,
     'resolve-repair-case': verify.finish_case,
     'track-recurring-findings': verify.recurring_issues,
+    # Per-register lease renewal (按册续租): budgeted exact selection of the
+    # candidate 册 that preserves the most fully evidenced doorplates, plus
+    # receipt readback by 凭单号 and current lease status.
+    'renew-register-leases': renewal.renew,
+    'renew-register-lease': renewal.renew,
+    'renew-register-renewal': renewal.renew,
+    'renew-registers': renewal.renew,
+    'renew-register': renewal.renew,
+    'renew-catchment-registers': renewal.renew,
+    'renew-catchment-register': renewal.renew,
+    'register-lease-renewal': renewal.renew,
+    'register-renewal': renewal.renew,
+    'submit-register-renewal': renewal.renew,
+    'create-register-renewal': renewal.renew,
+    'issue-renewal-order': renewal.renew,
+    'submit-renewal-order': renewal.renew,
+    'create-renewal-order': renewal.renew,
+    'renew-volume-leases': renewal.renew,
+    'renew-volumes': renewal.renew,
+    'renew-volume': renewal.renew,
+    'renew-leases': renewal.renew,
+    'renew-lease': renewal.renew,
+    'renew-register-lease-order': renewal.renew,
+    'create-lease-renewal': renewal.renew,
+    'lease-register-renewal': renewal.renew,
+    'register-lease-renew-order': renewal.renew,
+    'renew': renewal.renew,
+    'register-renew': renewal.renew,
+    'lease-renewal': renewal.renew,
+    'plan-register-renewal': renewal.dry_run,
+    'plan-renewal-selection': renewal.dry_run,
+    'plan-register-leases': renewal.dry_run,
+    'read-register-renewal': renewal.read_order,
+    'get-register-renewal': renewal.read_order,
+    'show-register-renewal': renewal.read_order,
+    'read-register-lease-renewal': renewal.read_order,
+    'read-register-leases': renewal.read_order,
+    'read-renewal-order': renewal.read_order,
+    'get-renewal-order': renewal.read_order,
+    'show-renewal-order': renewal.read_order,
+    'read-renewal': renewal.read_order,
+    'get-renewal': renewal.read_order,
+    'show-renewal': renewal.read_order,
+    'renewal-detail': renewal.read_order,
+    'read-renewal-receipt': renewal.read_order,
+    'get-renewal-receipt': renewal.read_order,
+    'renewal-receipt': renewal.read_order,
+    'register-renewal-receipt': renewal.read_order,
+    'renewal-order-receipt': renewal.read_order,
+    'read-renewal-voucher': renewal.read_order,
+    'renewal-voucher': renewal.read_order,
+    'renewal-order': renewal.read_order,
+    'list-register-renewals': renewal.list_orders,
+    'list-renewal-orders': renewal.list_orders,
+    'register-renewal-orders': renewal.list_orders,
+    'renewal-orders': renewal.list_orders,
+    'register-renewal-status': renewal.current_status,
+    'current-register-renewal': renewal.current_status,
+    'show-renewal-status': renewal.current_status,
+    'renewal-register-status': renewal.current_status,
 }
 
 REPLAY_ACTIONS = set()

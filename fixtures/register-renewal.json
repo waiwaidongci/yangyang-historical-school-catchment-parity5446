@@ -1,0 +1,252 @@
+[
+  {
+    "action": "stage-catchment-register",
+    "data": {
+      "edition": "rr-seed-before",
+      "source": "Poplar archive school-year registers collected before renewal",
+      "entries": [
+        {
+          "id": "rr-bounds-basin",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "bounds",
+          "first": 2,
+          "last": 40,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "杨树界册一"
+        },
+        {
+          "id": "rr-school-north",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 2,
+          "last": 30,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "招生册九",
+          "school": "north-primary"
+        },
+        {
+          "id": "rr-school-south",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 14,
+          "last": 20,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "招生册十",
+          "school": "south-primary"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "renew-register-leases",
+    "data": {
+      "order_no": "RR-RENEW-2026-001",
+      "school_year": "1967-1968",
+      "scope": "yangyang-rr",
+      "budget": 20,
+      "candidates": [
+        {"register": "book-01", "label": "杨树界册一", "rent": 6},
+        {"register": "book-02", "label": "杨树界册二", "rent": 6},
+        {"register": "book-03", "label": "招生册三", "rent": 5},
+        {"register": "book-04", "label": "招生册四", "rent": 5},
+        {"register": "book-05", "label": "杨树界册五", "rent": 4},
+        {"register": "book-06", "label": "杨树界册六", "rent": 4},
+        {"register": "book-07", "label": "招生册七", "rent": 3},
+        {"register": "book-08", "label": "招生册八", "rent": 3},
+        {"register": "book-09", "label": "招生册九", "rent": 2},
+        {"register": "book-10", "label": "招生册十", "rent": 2},
+        {"register": "book-11", "label": "杨树界册十一", "rent": 1},
+        {"register": "book-12", "label": "杨树界册十二", "rent": 1}
+      ],
+      "doorplates": [
+        {"key": "rr-d1", "street": "Basin Street", "number": 2, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-01", "book-02"], "schools": ["north-primary", "south-primary"], "sources": ["rr-line-d1-a", "rr-line-d1-b"]},
+        {"key": "rr-d2", "street": "Basin Street", "number": 4, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-01", "book-03"], "schools": ["north-primary"], "sources": ["rr-line-d2-a", "rr-line-d2-b"]},
+        {"key": "rr-d3", "street": "Basin Street", "number": 6, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-02", "book-04"], "schools": ["south-primary"], "sources": ["rr-line-d3-a", "rr-line-d3-b"]},
+        {"key": "rr-d4", "street": "Basin Street", "number": 8, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-03", "book-05"], "schools": ["north-primary"], "sources": ["rr-line-d4-a", "rr-line-d4-b"]},
+        {"key": "rr-d5", "street": "Basin Street", "number": 10, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-04", "book-06"], "schools": ["south-primary"], "sources": ["rr-line-d5-a", "rr-line-d5-b"]},
+        {"key": "rr-d6", "street": "Basin Street", "number": 12, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-05", "book-07"], "schools": ["north-primary"], "sources": ["rr-line-d6-a", "rr-line-d6-b"]},
+        {"key": "rr-d7", "street": "Basin Street", "number": 14, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-06", "book-08"], "schools": ["north-primary", "south-primary"], "sources": ["rr-line-d7-a", "rr-line-d7-b"]},
+        {"key": "rr-d8", "street": "Basin Street", "number": 16, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-07", "book-09"], "schools": ["north-primary"], "sources": ["rr-school-north", "rr-line-d8-b"]},
+        {"key": "rr-d9", "street": "Basin Street", "number": 18, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-08", "book-10"], "schools": ["south-primary"], "sources": ["rr-school-south", "rr-line-d9-b"]},
+        {"key": "rr-d10", "street": "Basin Street", "number": 20, "parity": "even", "from": "1967-09-01", "until": "1968-09-01", "registers": ["book-09", "book-11", "book-12"], "schools": ["north-primary", "south-primary"], "sources": ["rr-line-d10-a", "rr-line-d10-b", "rr-line-d10-c"]}
+      ]
+    },
+    "expect": {
+      "order_no": "RR-RENEW-2026-001",
+      "candidate_count": 12,
+      "renewed_count": 8,
+      "total_rent": 20,
+      "budget": 20,
+      "preserved_count": 5,
+      "renewed": ["book-05", "book-06", "book-07", "book-08", "book-09", "book-10", "book-11", "book-12"],
+      "preserved": ["rr-d6", "rr-d7", "rr-d8", "rr-d9", "rr-d10"]
+    }
+  },
+  {
+    "action": "read-renewal-receipt",
+    "data": {
+      "receipt": "RR-RENEW-2026-001"
+    },
+    "expect": {
+      "order_no": "RR-RENEW-2026-001",
+      "receipt_no": "RR-RENEW-2026-001",
+      "renewed_count": 8,
+      "preserved_count": 5,
+      "renewed": ["book-05", "book-06", "book-07", "book-08", "book-09", "book-10", "book-11", "book-12"]
+    }
+  },
+  {
+    "action": "publish-catchment-register",
+    "data": {
+      "edition": "rr-seed-before",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "edition": "rr-seed-before",
+      "applied": 3,
+      "ignored": 0
+    }
+  },
+  {
+    "action": "find-historical-catchment",
+    "data": {
+      "scope": "yangyang-rr",
+      "street": "Basin Street",
+      "day": "1968-02-01",
+      "number": 16
+    },
+    "expect": {
+      "generation": 1,
+      "outcome": "catchment_overlap",
+      "match_count": 2
+    }
+  },
+  {
+    "action": "stage-catchment-register",
+    "data": {
+      "edition": "rr-late-after",
+      "source": "Late supplementary records after the renewal order",
+      "entries": [
+        {
+          "id": "rr-late-renewed",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 22,
+          "last": 24,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "招生册九",
+          "school": "north-primary"
+        },
+        {
+          "id": "rr-late-not-renewed",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "bounds",
+          "first": 2,
+          "last": 40,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "杨树界册一"
+        },
+        {
+          "id": "rr-late-outside-campaign",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "bounds",
+          "first": 42,
+          "last": 44,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "街道办旧档外册"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "source-rejections",
+    "data": {
+      "edition": "rr-late-after"
+    },
+    "expect": {
+      "rejected": 1,
+      "rejections": [
+        {"position": 2, "reason": "register_not_renewed"}
+      ]
+    }
+  },
+  {
+    "action": "stage-catchment-register",
+    "data": {
+      "edition": "rr-late-only-bad",
+      "source": "Late supplement for a non-renewed volume only",
+      "entries": [
+        {
+          "id": "rr-late-only-bad-row",
+          "revision": 1,
+          "scope": "yangyang-rr",
+          "street": "Basin Street",
+          "kind": "assignment",
+          "first": 2,
+          "last": 12,
+          "parity": "even",
+          "from": "1967-09-01",
+          "until": "1968-09-01",
+          "register": "杨树界册一",
+          "school": "north-primary"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 0,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "publish-catchment-register",
+    "data": {
+      "edition": "rr-late-only-bad",
+      "expected_generation": 1
+    },
+    "error": 409
+  },
+  {
+    "action": "register-renewal-status",
+    "data": {
+      "register": "杨树界册一"
+    },
+    "expect": {
+      "renewal_active": true,
+      "order_no": "RR-RENEW-2026-001",
+      "renewed_count": 8
+    }
+  }
+]

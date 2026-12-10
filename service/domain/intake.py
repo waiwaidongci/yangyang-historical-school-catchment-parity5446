@@ -97,11 +97,21 @@ def stage(db, data):
             raise ServiceError(409, 'edition_conflict', 'Source edition already identifies other contents')
         return lookup(db, edition)
     db.execute('INSERT INTO feed_delivery(edition,digest,source) VALUES(?,?,?)', (edition, digest, source))
+    # The per-register lease campaign gates late supplementary deliveries: rows
+    # citing a candidate 册 that the latest renewal order did not renew are
+    # returned to the operator as quarantined records. Registers outside the
+    # campaign keep their previous admissibility.
+    from . import renewal
+    gate = renewal.gate_for_stage(db)
     seen = set()
     accepted = 0
     for index, entry in enumerate(entries, 1):
         try:
             entity, revision, payload = clean(entry)
+            if payload is not None:
+                cited_register = json.loads(payload).get('register', '')
+                if not renewal.register_allows(gate, cited_register):
+                    raise ValueError('register_not_renewed')
             if entity in seen:
                 raise ValueError('duplicate_source_id')
         except (ValueError, ArithmeticError) as problem:
